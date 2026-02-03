@@ -9,7 +9,7 @@ import plotly.express as px
 # ---------------------------
 @st.cache_resource
 def load_model():
-    model_path = r"C:\Users\haris\End_to_end_project\BERT_sentiment\retail_sentiment_distilbert"  # replace with your folder name
+    model_path = r"retail_sentiment_distilbert"  # replace with your folder name
     tokenizer = AutoTokenizer.from_pretrained(model_path)
     model = AutoModelForSequenceClassification.from_pretrained(model_path)
     model.eval()
@@ -74,3 +74,4 @@ if uploaded_file:
             title="Sentiment Distribution"
         )
         st.plotly_chart(fig, use_container_width=True)
+
